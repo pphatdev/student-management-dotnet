@@ -1,0 +1,17 @@
+{
+    "name": "sis.web",
+    "version": "1.0.0",
+    "description": "Student Information System Web Application",
+    "type": "module",
+    "scripts": {
+        "watch": "npx tailwindcss -i ./styles/app.css -o ./wwwroot/css/app.css --watch",
+        "serve": "dotnet start run",
+        "dev": "tsc --watch | npm run watch"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "devDependencies": {
+        "tailwindcss": "^3.4.19"
+    }
+}

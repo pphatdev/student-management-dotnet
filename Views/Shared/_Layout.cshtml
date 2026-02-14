@@ -1,0 +1,113 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Student Information System</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/css/app.css" asp-append-version="true" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,100..700;1,100..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+</head>
+<body class="h-full bg-background">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar -->
+        <aside class="hidden md:flex md:w-64 md:flex-col">
+            <div class="flex flex-col flex-grow overflow-y-auto border-r border-border bg-card">
+                <!-- Logo -->
+                <div class="flex items-center flex-shrink-0 px-4 py-5 border-b border-border">
+                    <a asp-controller="Dashboard" asp-action="Index" class="flex items-center space-x-2">
+                        <div class="flex items-center justify-center">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-6 text-primary"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M10 9a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /><path d="M4 8v-2a2 2 0 0 1 2 -2h2" /><path d="M4 16v2a2 2 0 0 0 2 2h2" /><path d="M16 4h2a2 2 0 0 1 2 2v2" /><path d="M16 20h2a2 2 0 0 0 2 -2v-2" /><path d="M8 16a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2" /></svg>
+                        </div>
+                        <span class="text-xl font-extrabold text-foreground">SM System</span>
+                    </a>
+                </div>
+
+                <!-- Navigation -->
+                <nav id="menu" class="menu"></nav>
+
+                <!-- User Profile -->
+                <div class="flex-shrink-0 p-4 border-t border-border">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <div class="flex items-center justify-center rounded-full h-9 w-9 bg-primary">
+                                <span class="text-sm font-medium text-primary-foreground">@(User.Identity?.Name?.Substring(0, 1).ToUpper() ?? "U")</span>
+                            </div>
+                        </div>
+                        <div class="ml-3 flex-1">
+                            <p class="text-sm font-medium text-foreground">@(User.Identity?.Name ?? "User")</p>
+                            <p class="text-xs text-muted-foreground">@User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value</p>
+                        </div>
+                        <form asp-controller="Account" asp-action="Logout" method="post" class="ml-2">
+                            <button type="submit" class="p-1 text-muted-foreground hover:text-foreground" title="Logout">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                                </svg>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="flex flex-col flex-1 overflow-hidden">
+            <!-- Top Header -->
+            <header class="border-b bg-card border-border">
+                <div class="px-4 sm:px-6 lg:px-8">
+                    <div class="flex items-center justify-end h-16">
+                        @* <h1 class="text-2xl font-semibold text-foreground">@ViewData["Title"]</h1> *@
+                        <div class="flex items-center space-x-4">
+                            <button class="p-2 text-muted-foreground hover:text-foreground">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Toast Messages -->
+            @if (TempData["Success"] != null)
+            {
+                <div class="px-4 pt-4 sm:px-6 lg:px-8">
+                    <div class="p-4 border border-green-200 rounded-lg bg-green-50">
+                        <div class="flex">
+                            <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <p class="ml-3 text-sm font-medium text-green-800">@TempData["Success"]</p>
+                        </div>
+                    </div>
+                </div>
+            }
+            @if (TempData["Error"] != null)
+            {
+                <div class="px-4 pt-4 sm:px-6 lg:px-8">
+                    <div class="p-4 border border-red-200 rounded-lg bg-red-50">
+                        <div class="flex">
+                            <svg class="w-5 h-5 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <p class="ml-3 text-sm font-medium text-red-800">@TempData["Error"]</p>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <!-- Page Content -->
+            <main class="flex-1 p-4 overflow-y-auto bg-background sm:p-6 lg:p-8">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+    <script type="module" src="~/js/Shared/layout.js"></script>
+    @* <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script> *@
+    @* <script src="~/js/site.js" asp-append-version="true"></script> *@
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,187 @@
+@model StudentManagementSystem.Models.Student
+@{
+    ViewData["Title"] = Model.Id == 0 ? "Add New Student" : "Edit Student";
+}
+
+<main class="flex flex-col flex-1 w-full px-4">
+    <!-- Breadcrumbs -->
+    <ul class="breadcrumbs">
+        <li class="item">
+            <a asp-controller="Dashboard" asp-action="Index">Dashboard</a>
+        </li>
+        <li class="item">
+            <a asp-controller="Student" asp-action="Index">Students</a>
+        </li>
+        <li class="item">
+            <span>@(Model.Id == 0 ? "Create" : "Edit")</span>
+        </li>
+    </ul>
+
+
+    <section class="flex items-center justify-between px-0.5 py-2 mb-5">
+        <div class="flex flex-col py-1">
+            <h1 class="text-4xl font-black">@(Model.Id == 0 ? "Create New Student" : "Edit Student")</h1>
+            <p class="text-base font-normal leading-normal text-foreground/80">Fill in the student profile details below. Fields with <span class="text-red-500">*</span> are required.</p>
+        </div>
+    </section>
+
+    @if (ViewData.ModelState.ErrorCount > 0)
+    {
+        <div class="p-4 mb-5 text-red-700 bg-red-100 border border-red-400 rounded-lg">
+            <h3 class="font-bold">Please correct the following errors:</h3>
+            <ul class="mt-2 ml-5 list-disc">
+                @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                {
+                    <li>@error.ErrorMessage</li>
+                }
+            </ul>
+        </div>
+    }
+
+    <form asp-action="@(Model.Id == 0 ? "Create" : "Edit")" method="post" class="flex flex-col gap-7">
+        <input type="hidden" asp-for="Id" />
+
+        <div class="flex flex-col w-full gap-3 p-6 bg-white py-7 rounded-xl">
+            <div class="flex items-center gap-3 pb-2 border-b border-slate-50">
+                <div class="flex items-center justify-center w-8 h-8 text-sm font-bold rounded-lg bg-sky-50 text-sky-600">1</div>
+                <h2 class="font-bold text-slate-800">Personal Information</h2>
+            </div>
+
+            <div class="grid grid-cols-1 gap-1 gap-x-5 sm:grid-cols-2 md:grid-cols-3">
+                <div class="flex flex-col gap-2">
+                    <label asp-for="FirstName" class="after:content-['_*'] after:text-red-500"></label>
+                    <input asp-for="FirstName" class="py-2 form-input" placeholder="Sophat, etc..."/>
+                    <span asp-validation-for="FirstName" class="text-sm font-bold text-red-500"></span>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label asp-for="LastName" class="after:content-['_*'] after:text-red-500"></label>
+                    <input asp-for="LastName" class="py-2 form-input" placeholder="LEAT, etc..."/>
+                    <span asp-validation-for="LastName" class="text-sm font-bold text-red-500"></span>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label asp-for="DateOfBirth" class="after:content-['_*'] after:text-red-500"></label>
+                    <input asp-for="DateOfBirth" type="date" class="py-2 form-input" placeholder="-- SELECT Date --"/>
+                    <span asp-validation-for="DateOfBirth" class="text-sm font-bold text-red-500"></span>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label asp-for="Gender" class="after:content-['_*'] after:text-red-500"></label>
+                    <select asp-for="Gender" class="py-2 form-input">
+                        <option value="" disabled>Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label asp-for="BloodType" class="after:content-['_*'] after:text-red-500"></label>
+                    <select asp-for="BloodType" class="py-2 form-input">
+                        <option value="" disabled>Select...</option>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex flex-col w-full gap-3 p-6 bg-white py-7 rounded-xl">
+            <div class="flex items-center gap-3 pb-2 border-b border-slate-50">
+                <div class="flex items-center justify-center w-8 h-8 text-sm font-bold rounded-lg bg-sky-50 text-sky-600">2</div>
+                <h2 class="font-bold text-slate-800">Contact Details</h2>
+            </div>
+            <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+                <div class="flex flex-col gap-2">
+                    <label asp-for="Email" class="after:content-['_*'] after:text-red-500"></label>
+                    <input asp-for="Email" class="py-2 form-input" placeholder="sophat.leat@example.com"/>
+                    <span asp-validation-for="Email" class="mt-1 text-sm font-bold text-red-500"></span>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label asp-for="PhoneNumber" class="after:content-['_*'] after:text-red-500"></label>
+                    <input asp-for="PhoneNumber" class="py-2 form-input" placeholder="000 000 000 0000"/>
+                </div>
+                <div class="md:col-span-2">
+                    <label asp-for="Address" class="after:content-['_*'] after:text-red-500"></label>
+                    <textarea asp-for="Address" rows="3" class="resize-none form-input" placeholder="Phnom Penh, Cambodia."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex flex-col w-full gap-3 p-6 bg-white py-7 rounded-xl">
+            <div class="flex items-center gap-3 pb-2 border-b border-slate-50">
+                <div class="flex items-center justify-center w-8 h-8 text-sm font-bold rounded-lg bg-sky-50 text-sky-600">3</div>
+                <h2 class="font-bold text-slate-800">Guardian Information</h2>
+            </div>
+            <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+                <div class="flex flex-col gap-2">
+                    <label asp-for="GuardianName" class="after:content-['_*'] after:text-red-500"></label>
+                    <input asp-for="GuardianName" class="py-2 form-input" placeholder="Parent/Guardian name"/>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label asp-for="GuardianEmail" class="after:content-['_*'] after:text-red-500"></label>
+                    <input asp-for="GuardianEmail" class="py-2 form-input" placeholder="guardian@example.com"/>
+                    <span asp-validation-for="GuardianEmail" class="text-sm font-bold text-red-500"></span>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label asp-for="GuardianPhone" class="after:content-['_*'] after:text-red-500"></label>
+                    <input asp-for="GuardianPhone" class="py-2 form-input" placeholder="000 000 000 0000"/>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex flex-col w-full gap-3 p-6 bg-white py-7 rounded-xl">
+            <div class="flex items-center gap-3 pb-2 border-b border-slate-50">
+                <div class="flex items-center justify-center w-8 h-8 text-sm font-bold rounded-lg bg-sky-50 text-sky-600">4</div>
+                <h2 class="font-bold text-slate-800">Academic & Medical</h2>
+            </div>
+            <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+                <div class="flex flex-col gap-2">
+                    <label asp-for="Grade" class="after:content-['_*'] after:text-red-500"></label>
+                    <select asp-for="Grade" class="py-2 form-input">
+                        <option value="">Select Grade</option>
+                        <option value="Grade 10">Grade 10</option>
+                        <option value="Grade 11">Grade 11</option>
+                        <option value="Grade 12">Grade 12</option>
+                    </select>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label asp-for="Section" class="after:content-['_*'] after:text-red-500"></label>
+                    <input asp-for="Section" class="py-2 form-input" placeholder="e.g. A, B, C" />
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label asp-for="EnrollmentDate" class="after:content-['_*'] after:text-red-500"></label>
+                    <input asp-for="EnrollmentDate" type="date" class="py-2 form-input"/>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label asp-for="Status" class="after:content-['_*'] after:text-red-500"></label>
+                    <select asp-for="Status" class="py-2 form-input">
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                        <option value="Graduated">Graduated</option>
+                    </select>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label asp-for="MedicalConditions" class="after:content-['_*'] after:text-red-500"></label>
+                    <input asp-for="MedicalConditions" class="py-2 form-input" placeholder="e.g. None" />
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label asp-for="SpecialNeeds" class="after:content-['_*'] after:text-red-500"></label>
+                    <input asp-for="SpecialNeeds" class="py-2 form-input" placeholder="e.g. None" />
+                </div>
+            </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-4 ">
+            <a asp-action="Index" class="px-6 py-2 text-sm font-bold transition-colors text-slate-500 hover:text-slate-800">Cancel</a>
+            <button type="submit" class="button bg-primary text-primary-foreground">
+                @(Model.Id == 0 ? "Create Student" : "Update Profile")
+            </button>
+        </div>
+    </form>
+</main>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

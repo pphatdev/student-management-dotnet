@@ -1,0 +1,148 @@
+﻿@model StudentManagementSystem.Models.DashboardViewModel;
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<!-- Main Content Area -->
+<main class="flex flex-col flex-1 w-full px-4">
+    <!-- Breadcrumbs -->
+    <ul class="breadcrumbs">
+        <li class="item">
+            <a asp-controller="Dashboard" asp-action="Index">Dashboard</a>
+        </li>
+        <li class="item">
+            <span>Dashboard</span>
+        </li>
+    </ul>
+
+
+    <section class="flex items-center justify-between px-0.5 py-2 mb-5">
+        <div class="flex flex-col py-1">
+            <h1 class="text-4xl font-black">Dashboard</h1>
+        </div>
+    </section>
+
+    <div class="space-y-8">
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <div
+                class="bg-white dark:bg-[#1a202c] p-6 rounded-xl border border-[#dbe0e6] dark:border-[#2d3748] shadow-sm">
+                <p class="text-[#617589] dark:text-[#a0aec0] text-sm font-medium">Total Students</p>
+                <div class="flex items-baseline justify-between mt-1">
+                    <h3 class="text-2xl font-bold">@Model.TotalStudents.ToString("N0")</h3>
+                    @if (Model.StudentGrowthPercentage != 0)
+                    {
+                        <span class="@(Model.StudentGrowthPercentage > 0 ? "text-[#078838]" : "text-[#e73908]") text-xs font-bold flex items-center @(Model.StudentGrowthPercentage > 0 ? "bg-green-50 dark:bg-green-900/20" : "bg-red-50 dark:bg-red-900/20") px-1.5 py-0.5 rounded">
+                            @(Model.StudentGrowthPercentage > 0 ? "+" : "")@Model.StudentGrowthPercentage.ToString("0.#")%
+                            @if (Model.StudentGrowthPercentage > 0)
+                            {
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 17l6 -6l4 4l8 -8" /><path d="M14 7l7 0l0 7" /></svg>
+                            }
+                            else
+                            {
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 7l6 6l4 -4l8 8" /><path d="M21 10l0 7l-7 0" /></svg>
+                            }
+                        </span>
+                    }
+                </div>
+            </div>
+            <div class="bg-white dark:bg-[#1a202c] p-6 rounded-xl border border-[#dbe0e6] dark:border-[#2d3748] shadow-sm">
+                <p class="text-[#617589] dark:text-[#a0aec0] text-sm font-medium">Average GPA</p>
+                <div class="flex items-baseline justify-between mt-1">
+                    <h3 class="text-2xl font-bold">@Model.AverageGPA.ToString("0.0")</h3>
+                    @if (Model.GPAChangePercentage != 0)
+                    {
+                        <span class="@(Model.GPAChangePercentage > 0 ? "text-[#078838]" : "text-[#e73908]") text-xs font-bold flex items-center @(Model.GPAChangePercentage > 0 ? "bg-green-50 dark:bg-green-900/20" : "bg-red-50 dark:bg-red-900/20") px-1.5 py-0.5 rounded">
+                            @(Model.GPAChangePercentage > 0 ? "+" : "")@Model.GPAChangePercentage.ToString("0.#")%
+                            @if (Model.GPAChangePercentage > 0)
+                            {
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 17l6 -6l4 4l8 -8" /><path d="M14 7l7 0l0 7" /></svg>
+                            }
+                            else
+                            {
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 7l6 6l4 -4l8 8" /><path d="M21 10l0 7l-7 0" /></svg>
+                            }
+                        </span>
+                    }
+                </div>
+            </div>
+            <div
+                class="bg-white dark:bg-[#1a202c] p-6 rounded-xl border border-[#dbe0e6] dark:border-[#2d3748] shadow-sm">
+                <p class="text-[#617589] dark:text-[#a0aec0] text-sm font-medium">New Enrollments</p>
+                <div class="flex items-baseline justify-between mt-1">
+                    <h3 class="text-2xl font-bold">@Model.NewEnrollments</h3>
+                    @if (Model.EnrollmentGrowthPercentage != 0)
+                    {
+                        <span class="@(Model.EnrollmentGrowthPercentage > 0 ? "text-[#078838]" : "text-[#e73908]") text-xs font-bold flex items-center @(Model.EnrollmentGrowthPercentage > 0 ? "bg-green-50 dark:bg-green-900/20" : "bg-red-50 dark:bg-red-900/20") px-1.5 py-0.5 rounded">
+                            @(Model.EnrollmentGrowthPercentage > 0 ? "+" : "")@Model.EnrollmentGrowthPercentage.ToString("0.#")%
+                            @if (Model.EnrollmentGrowthPercentage > 0)
+                            {
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 17l6 -6l4 4l8 -8" /><path d="M14 7l7 0l0 7" /></svg>
+                            }
+                            else
+                            {
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 7l6 6l4 -4l8 8" /><path d="M21 10l0 7l-7 0" /></svg>
+                            }
+                        </span>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="grid grid-cols-1">
+            <!-- Recent Activity Feed -->
+            <div class="space-y-4">
+                <div class="bg-white dark:bg-[#1a202c] p-6 rounded-xl border border-[#dbe0e6] dark:border-[#2d3748] shadow-sm">
+                    <div class="flex items-center justify-between mb-6">
+                        <h4 class="text-base font-bold">Recent Activity</h4>
+                        <a asp-controller="Student" asp-action="Index" class="text-xs font-bold text-primary hover:underline">View All</a>
+                    </div>
+                    <div class="space-y-6">
+                        @if (Model.RecentActivities.Any())
+                        {
+                            @foreach (var activity in Model.RecentActivities)
+                            {
+                                <div class="flex gap-4">
+                                    @if (activity.Type == "enrollment")
+                                    {
+                                        <div class="flex items-center justify-center bg-blue-100 rounded-full size-8 text-primary shrink-0">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-5"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" /><path d="M16 19h6" /><path d="M19 16v6" /><path d="M6 21v-2a4 4 0 0 1 4 -4h4" /></svg>
+                                        </div>
+                                    }
+                                    else if (activity.Type == "grade")
+                                    {
+                                        <div class="flex items-center justify-center text-green-600 bg-green-100 rounded-full size-8 shrink-0">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-5"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M8 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h5.697" /><path d="M18 14v4h4" /><path d="M18 11v-4a2 2 0 0 0 -2 -2h-2" /><path d="M8 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2" /><path d="M14 18a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /><path d="M8 11h4" /><path d="M8 15h3" /></svg>
+                                        </div>
+                                    }
+                                    else if (activity.Type == "alert")
+                                    {
+                                        <div class="flex items-center justify-center text-orange-600 bg-orange-100 rounded-full size-8 shrink-0">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div class="flex items-center justify-center rounded-full size-8 bg-primary/10 text-primary shrink-0">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                        </div>
+                                    }
+                                    <div class="flex-1">
+                                        <p class="text-sm font-medium leading-tight">@activity.Title</p>
+                                        <p class="text-xs text-gray-600">@activity.Description</p>
+                                        <p class="text-[10px] text-gray-600 italic">@activity.TimeAgo</p>
+                                    </div>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <div class="py-8 text-center text-muted-foreground">
+                                <p class="text-sm">No recent activities to display</p>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
